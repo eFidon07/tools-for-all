@@ -269,6 +269,8 @@ test.describe('without a connection', () => {
     await page.goto('/bill-split-calculator');
     await page.getByLabel('Bill ($)').fill('200');
     await expect(answer(page)).toHaveText('$55.00');
+    await page.goto('/guides/margin-vs-markup');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Margin and markup');
     await page.getByRole('link', { name: 'About' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('About');
   });

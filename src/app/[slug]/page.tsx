@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { GuideLinks } from '@/components/GuideLinks';
 import { ToolLinks } from '@/components/ToolLinks';
 import { ToolRunner } from '@/components/ToolRunner';
 import { h1, h2, lead, PageHeader } from '@/components/PageHeader';
-import { pageMetadata } from '@/lib/metadata';
+import { jsonLd, pageMetadata } from '@/lib/metadata';
+import { guidesFor } from '@/guides';
 import { site } from '@/lib/site';
 import { contents, findTool, groups } from '@/tools';
 
@@ -17,13 +19,12 @@ export async function generateMetadata({ params }: Props) {
   return c ? pageMetadata({ title: c.title, description: c.description, path: `/${c.slug}`, image: c.slug }) : {};
 }
 
-const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
-
 export default async function ToolPage({ params }: Props) {
   const c = findTool((await params).slug);
   if (!c) notFound();
   const group = groups.find((g) => g.id === c.group)!;
   const more = contents.filter((x) => x.group === c.group && x !== c);
+  const reading = guidesFor(c.id);
   const isDocument = !!c.document;
   const ld = {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, description: c.description,
@@ -52,6 +53,12 @@ export default async function ToolPage({ params }: Props) {
           {c.faq.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
         </div>
       </section>
+      {reading.length > 0 && (
+        <section className="band border-t border-line py-14 md:py-16 print:hidden [&_h2]:mb-5">
+          <h2 className={h2}>Read more</h2>
+          <GuideLinks guides={reading} />
+        </section>
+      )}
       <section className="band border-t border-line py-14 md:py-16 print:hidden [&_h2]:mb-5">
         <h2 className={h2}>You may also need</h2>
         <ToolLinks tools={more} />

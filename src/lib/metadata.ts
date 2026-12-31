@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { site } from './site';
 
+/** Data for search engines, safe to place inside a script tag. */
+export const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
+
 /** Title, description, canonical address and link preview for one page. path starts with /. */
 export function pageMetadata(o: { title: string; description: string; path: string; image?: string }): Metadata {
   const image = site.url ? [{ url: `/og/${o.image ?? 'home'}.png`, width: 1200, height: 630, alt: o.title }] : undefined;

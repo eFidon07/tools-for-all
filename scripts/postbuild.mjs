@@ -7,7 +7,7 @@ const files = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile())
   .map((f) => `${f.parentPath}/${f.name}`.replace(/\\/g, '/').split('/dist/').pop().replace(/^\/+/, ''));
 
-const pages = files.filter((f) => /^[^/_]+\.html$/.test(f)).map((f) => (f === 'index.html' ? '/' : `/${f.replace(/\.html$/, '')}`)).filter((p) => p !== '/404');
+const pages = files.filter((f) => /^(guides\/)?[^/_]+\.html$/.test(f)).map((f) => (f === 'index.html' ? '/' : `/${f.replace(/\.html$/, '')}`)).filter((p) => p !== '/404');
 // The font comes in several alphabets. Keep the two the site itself uses.
 const assets = files.filter((f) => /^_next\/static\/.*\.(js|css)$/.test(f) || /plus-jakarta-sans-latin(-ext)?-wght-normal.*\.woff2$/.test(f)).map((f) => `/${f}`);
 const hash = createHash('sha256');
