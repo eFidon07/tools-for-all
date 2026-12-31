@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { contents } from '../src/tools';
+import { guides } from '../src/guides';
 import cfg from '../site.config.json';
 
 const base = (cfg.domain || 'https://example.com').replace(/\/$/, '');
-const paths = ['/', ...contents.map((c) => `/${c.slug}`), '/about', '/your-data', '/contact', '/privacy', '/terms'];
+const paths = ['/', ...contents.map((c) => `/${c.slug}`), '/guides', ...guides.map((g) => `/guides/${g.slug}`), '/about', '/your-data', '/contact', '/privacy', '/terms'];
 
 for (const path of paths) {
   test(`${path} loads cleanly, fits a small phone and describes itself`, async ({ page }) => {

@@ -34,11 +34,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="md:order-last"><CurrencyPicker /></div>
           <nav aria-label="Main" className="flex flex-wrap gap-x-5 max-md:basis-full text-[15px] font-medium text-soft">
             {groups.map((g) => <Link key={g.id} href={`/#${g.id}`} className={link}>{g.nav}</Link>)}
+            <Link href="/guides" className={link}>Guides</Link>
           </nav>
         </header>
         <main id="main">{children}</main>
         <footer className="band flex flex-wrap items-center gap-x-6 border-t border-line py-8 text-sm text-soft print:hidden">
-          {[['/', 'All tools'], ['/about', 'About'], ['/your-data', 'Your saved work'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']].map(([href, name]) => (
+          {[['/', 'All tools'], ['/guides', 'Guides'], ['/about', 'About'], ['/your-data', 'Your saved work'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']].map(([href, name]) => (
             <Link key={href} href={href} className={link}>{name}</Link>
           ))}
           <p className="mt-2 basis-full">Results are estimates for planning, not tax, legal or financial advice.</p>

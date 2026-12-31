@@ -44,6 +44,7 @@ GitHub runs all of these on every push.
 | `src/lib/fields.ts` | Reading what people type, such as 500k, and refusing impossible values |
 | `src/tools/<name>/tool.tsx` | One tool: its boxes, limits and result |
 | `src/tools/<name>/content.ts` | One tool: its page title, explanation and questions |
+| `src/guides/` | The guides. Copy one, then list it in `index.ts` |
 | `src/components/` | Shared parts of the pages |
 | `src/lib/currencies.ts` | The list of currencies and how the first one is guessed |
 | `scripts/postbuild.mjs` | Makes the offline copy after each build |

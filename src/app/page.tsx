@@ -1,6 +1,9 @@
+import Link from 'next/link';
+import { GuideLinks } from '@/components/GuideLinks';
 import { h2, lead } from '@/components/PageHeader';
 import { ToolLink, ToolLinks } from '@/components/ToolLinks';
 import { ToolSearch } from '@/components/ToolSearch';
+import { guides } from '@/guides';
 import { pageMetadata } from '@/lib/metadata';
 import { site } from '@/lib/site';
 import { contents, groups } from '@/tools';
@@ -25,6 +28,14 @@ export default function Home() {
             <ToolLinks tools={contents.filter((c) => c.group === g.id)} />
           </section>
         ))}
+        <section className="band grid gap-x-14 gap-y-6 border-t border-line py-12 md:grid-cols-[minmax(0,3fr)_minmax(0,8fr)] md:py-16">
+          <div>
+            <h2 className={h2}>Guides</h2>
+            <p className="mt-2 max-w-[34ch] text-soft">The thinking behind the sums, in plain words.</p>
+            <Link href="/guides" className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">All {guides.length} guides</Link>
+          </div>
+          <GuideLinks guides={guides.slice(0, 6)} />
+        </section>
       </ToolSearch>
     </>
   );
