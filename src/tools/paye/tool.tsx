@@ -1,0 +1,67 @@
+import { Bars, Big, List } from '@/components/result';
+import { paye } from '@/lib/calc';
+import type { Parsed } from '@/lib/fields';
+import { naira, percent } from '@/lib/format';
+import type { CalculatorDef } from '@/lib/tool';
+
+export const payeInput = ({ n, s, b }: Parsed) => ({
+  period: s.period, gross: n.gross, rent: n.rent, pension: b.pension, nhf: b.nhf, bht: n.bht, basic: n.basic, insurance: n.insurance, homeLoan: n.homeLoan,
+});
+
+const BAND_NAMES = ['First ₦800,000', 'Next ₦2.2m', 'Next ₦9m', 'Next ₦13m', 'Next ₦25m', 'Above ₦50m'];
+const month = (yearly: number) => naira(yearly / 12);
+
+/** The headline and main lines, also used on the homepage. */
+export function PayeSummary({ p }: { p: Parsed }) {
+  const r = paye(payeInput(p));
+  return (
+    <>
+      <Big label="Take-home pay each month" value={month(r.net)} note={r.exempt ? 'No PAYE at or below the minimum wage.' : `${naira(r.net)} a year`} />
+      <List items={[
+        ['Gross salary', month(r.gross)],
+        ['PAYE tax', month(r.tax)],
+        p.b.pension && ['Pension (8%)', month(r.pension)],
+        p.b.nhf && ['Housing fund', month(r.nhf)],
+        p.n.insurance > 0 && ['Insurance', month(p.n.insurance)],
+        ['Tax as a share of gross', percent(r.gross ? (r.tax / r.gross) * 100 : 0)],
+      ]} />
+    </>
+  );
+}
+
+export const tool: CalculatorDef = {
+  id: 'paye',
+  kind: 'calculator',
+  fields: [
+    { id: 'period', label: 'Salary is per', kind: 'select', initial: 'month', options: { month: 'Month', year: 'Year' } },
+    { id: 'gross', label: 'Gross salary (₦)', kind: 'money', initial: '500,000', hint: 'You can type 500k or 1.2m.' },
+    { id: 'rent', label: 'Rent you pay per year (₦)', kind: 'money', initial: '1,200,000', hint: 'Leave at 0 if you do not pay rent.' },
+    { id: 'homeLoan', label: 'Interest on a loan for your own home, per year (₦)', kind: 'money', initial: '0', hint: 'Interest only, and only for the home you live in.' },
+    { id: 'pension', label: 'Deduct 8% pension', kind: 'check', initial: true },
+    { id: 'nhf', label: 'Deduct 2.5% housing fund (NHF)', kind: 'check' },
+    { id: 'bht', label: 'Basic, housing and transport (% of gross)', kind: 'percent', initial: '80', hint: 'Pension is worked out on this part. It is on your payslip.' },
+    { id: 'basic', label: 'Basic salary (% of gross)', kind: 'percent', initial: '40', hint: 'NHF is worked out on basic salary.' },
+    { id: 'insurance', label: 'Health insurance and life assurance per year (₦)', kind: 'money', initial: '0' },
+  ],
+  check: (p): Record<string, string> => {
+    if (p.n.basic > p.n.bht) return { basic: 'Basic is part of basic, housing and transport, so it cannot be the larger figure.' };
+    if (paye(payeInput(p)).net < 0) return { insurance: 'This is more than the salary can cover. Check that both figures are right.' };
+    return {};
+  },
+  headline: (p) => `Take-home pay ${month(paye(payeInput(p)).net)} a month.`,
+  Result: ({ p }) => {
+    const r = paye(payeInput(p));
+    return (
+      <>
+        <PayeSummary p={p} />
+        {!r.exempt && r.taxable > 0 && (
+          <>
+            <h3 className="mb-2 text-lg font-bold">Where the yearly tax comes from</h3>
+            <Bars items={r.bands.map((b, i): [string, number, string] => [`${BAND_NAMES[i]} at ${b.rate}%`, b.tax, naira(b.tax)]).filter((_, i) => r.bands[i].part > 0)} />
+          </>
+        )}
+        {!r.exempt && <p>Taxable income is {naira(r.taxable)} a year after {naira(r.relief)} rent relief{p.n.homeLoan > 0 ? ` and ${naira(p.n.homeLoan)} home loan interest` : ''}.</p>}
+      </>
+    );
+  },
+};

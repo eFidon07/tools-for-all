@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/* Danfo yellow field, ink stripes, one blue. */
+:root {
+  --page: #fff;
+  --ink: #17150e;
+  --soft: #5b5748;
+  --line: #d9d5c8;
+  --field: #fff;
+  --link: #1c39c9;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #191813;
+    --ink: #f6f2e4;
+    --soft: #bdb8a5;
+    --line: #45423a;
+    --field: #25231c;
+    --link: #a9b7ff;
+    --danger: #ffb4ab;
+    color-scheme: dark;
+  }
+}
+
+@theme {
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --color-taxi: #ffc21a;
+  --color-coal: #17150e;
+  --color-royal: #1c39c9;
+}
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body { @apply overflow-x-clip bg-page text-ink; }
+  h1, h2, h3 { @apply leading-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .on-yellow :focus-visible { outline-color: var(--color-coal); }
+  .on-blue :focus-visible, .on-dark :focus-visible { outline-color: #fff; }
+}
+
+/* Full-width band whose content lines up with the page column. */
+@utility band {
+  padding-inline: max(16px, calc(50vw - 580px));
+}
+
+@page { margin: 16mm; }
