@@ -1,0 +1,12 @@
+const a = require('assert'), C = require('./src/calc'), near = (x, y) => a(Math.abs(x - y) < 1, `${x} != ${y}`);
+const p = { period: 'year', gross: 6e6, rent: 1.2e6, pension: true, nhf: false, bht: 80, basic: 40, other: 0 };
+near(C.paye(p).tax, 757680); near(C.paye(p).net, 4858320);
+near(C.paye({ ...p, gross: 840000 }).tax, 0);
+near(C.paye({ ...p, gross: 6e7, pension: false, rent: 9e6 }).tax, 330000 + 1620000 + 2730000 + 5750000 + 9.5e6 * .25);
+const l = C.loan({ amount: 1e6, rate: 4, per: 'month', months: 12, method: 'reducing', fee: 1 });
+near(l.pay, 106552); near(l.rows[11].bal, 0);
+near(C.loan({ amount: 1e6, rate: 4, per: 'month', months: 12, method: 'flat', fee: 1 }).pay, 123333);
+near(C.duty({ fob: 2000, freight: 300, insurance: 30, fx: 1500, duty: 20, levy: 0, surcharge: 7, ciss: 1, etls: .5, vat: 7.5 }).total, 699000 + 48930 + 30000 + 17475 + .075 * (3495000 + 795405));
+const g = C.cgpa({ scale: 5, prev: 0, prevUnits: 0, rows: [[3, 'A'], [3, 'B'], [2, 'A'], [3, 'C'], [3, 'B']].map(([units, grade]) => ({ units, grade })) });
+a.equal(g.pts, 58); a.equal(g.gpa.toFixed(2), '4.14');
+console.log('sums ok');
