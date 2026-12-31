@@ -14,8 +14,8 @@ export function FieldInput({ field: f, id, value, error, className = '', onChang
   const wide = f.wide || f.kind === 'area' || f.kind === 'check' ? 'col-span-full' : '';
   if (f.kind === 'check') {
     return (
-      <label className={`flex min-h-11 items-center gap-2.5 text-[15px] font-semibold ${wide} ${className}`}>
-        <input type="checkbox" id={id} checked={value === true} onChange={(e) => onChange(e.target.checked)} className="size-5.5 flex-none accent-royal" />
+      <label className={`flex min-h-11 items-center gap-2.5 text-[15px] font-medium ${wide} ${className}`}>
+        <input type="checkbox" id={id} checked={value === true} onChange={(e) => onChange(e.target.checked)} className="size-5.5 flex-none accent-solid" />
         {f.label}
       </label>
     );
@@ -47,7 +47,7 @@ export function FieldInput({ field: f, id, value, error, className = '', onChang
     );
   return (
     <div className={`${wide} ${className}`}>
-      <label htmlFor={id} className="block text-[15px] leading-[1.35] font-semibold">{f.label}</label>
+      <label htmlFor={id} className="block text-sm leading-snug font-semibold">{f.label}</label>
       {box}
       {error && <p id={`${id}-error`} className="mt-1 text-sm font-semibold text-danger">{error}</p>}
       {f.hint && <p id={`${id}-hint`} className="mt-1 text-sm text-soft">{f.hint}</p>}

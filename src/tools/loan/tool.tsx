@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { Big, List, Table } from '@/components/result';
 import { loan } from '@/lib/calc';
 import type { Parsed } from '@/lib/fields';
@@ -34,7 +35,7 @@ export const tool: CalculatorDef = {
           ['Same rate, flat', naira(r.flat) + ' a month'],
         ]} />
         <details>
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Month by month</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center gap-1 text-[15px] font-semibold text-accent">Month by month<ChevronDown aria-hidden size={18} className="transition-transform in-open:rotate-180" /></summary>
           <div className="max-h-95 overflow-auto print:max-h-none">
             <Table head={['Month', 'Interest', 'Principal', 'Still owed']} rows={r.schedule.map((x) => [x.month, naira(x.interest), naira(x.principal), naira(x.balance)])} />
           </div>

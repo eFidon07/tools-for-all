@@ -36,12 +36,12 @@ function Inner({ initial }: { initial: FormState }) {
     <FieldInput id={id} field={{ ...tool.fields.find((f) => f.id === id)!, label, hint: undefined }} value={state.values[id]} error={errors[id]} onChange={(v) => change(id, v)} />
   );
   return (
-    <div className="rounded-lg bg-page p-[clamp(18px,2.4vw,28px)] text-ink">
+    <div className="rounded-2xl border border-line bg-page p-[clamp(20px,2.6vw,32px)] shadow-[0_1px_2px_rgb(0_0_0/.04),0_16px_40px_rgb(0_0_0/.06)]">
       <form autoComplete="off" onSubmit={(e) => e.preventDefault()} className="grid grid-cols-2 items-start gap-4">
         {box('gross', 'Monthly gross (₦)')}
         {box('rent', 'Yearly rent (₦)')}
       </form>
-      <div id="result" className="mt-5">
+      <div id="result" className="mt-6">
         {broken
           ? <p className="font-semibold">{errors.gross || errors.rent ? 'Check the highlighted boxes to see your pay.' : 'Something in the full calculator needs fixing. Open it, or reset here.'}</p>
           : <PayeSummary p={parsed} />}

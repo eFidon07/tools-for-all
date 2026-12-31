@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ToolLinks } from '@/components/ToolLinks';
 import { ToolRunner } from '@/components/ToolRunner';
-import { h1, h2, Yellow } from '@/components/Yellow';
+import { h1, h2, lead, PageHeader } from '@/components/PageHeader';
 import { longDate } from '@/lib/format';
 import { pageMetadata } from '@/lib/metadata';
 import { site } from '@/lib/site';
@@ -34,24 +34,24 @@ export default async function ToolPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
-      <Yellow className={isDocument ? 'print:hidden' : 'print:border-0 print:bg-transparent print:px-0 print:py-4'}>
-        <p className="mb-3 text-[15px] print:hidden"><Link href={`/#${group.id}`} className="underline">{group.name}</Link></p>
+      <PageHeader className={isDocument ? 'print:hidden' : 'print:px-0 print:pt-0 print:pb-4'}>
+        <p className="mb-3 text-sm print:hidden"><Link href={`/#${group.id}`} className="font-medium text-accent hover:underline">{group.name}</Link></p>
         <h1 className={h1}>{c.name}</h1>
-        <p className="text-[19px] print:hidden">{c.short}</p>
-      </Yellow>
-      <section aria-label={c.name} className="band grid grid-cols-1 items-start gap-x-11 gap-y-7 py-[clamp(34px,5vw,68px)] md:grid-cols-2 print:block print:p-0">
+        <p className={`${lead} print:hidden`}>{c.short}</p>
+      </PageHeader>
+      <section aria-label={c.name} className="band grid grid-cols-1 items-start gap-x-14 gap-y-8 pt-8 pb-16 md:grid-cols-2 md:pb-20 print:block print:p-0">
         <ToolRunner id={c.id} />
       </section>
-      <section className="band grid gap-x-14 gap-y-7 border-t border-line py-[clamp(34px,5vw,68px)] md:grid-cols-2 print:hidden [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_p]:mb-4">
+      <section className="band grid gap-x-14 gap-y-10 border-t border-line py-14 md:grid-cols-2 md:py-20 print:hidden [&_h2]:mb-5 [&_h3]:mt-6 [&_h3]:mb-1.5 [&_h3]:font-semibold [&_p]:mb-4 [&_p]:text-soft">
         <div>
           <h2 className={h2}>How it works</h2>
           {c.how.map((x) => <p key={x}>{x}</p>)}
           {c.example && <><h3>Worked example</h3><p>{c.example}</p></>}
           {c.rates && (
-            <div data-testid="rates" className="mt-6 border-l-4 border-taxi pl-4 text-[15px]">
+            <div data-testid="rates" className="mt-8 rounded-xl bg-tint px-5 pt-4 pb-5 text-sm">
               <p><b>Rates last checked: {longDate(c.rates.checked)}.</b> {c.rates.note}</p>
               <ul className="list-disc pl-5">
-                {c.rates.sources.map((s) => <li key={s.url}><a href={s.url} className="text-link underline">{s.label}</a></li>)}
+                {c.rates.sources.map((s) => <li key={s.url}><a href={s.url} className="text-accent underline">{s.label}</a></li>)}
               </ul>
             </div>
           )}
@@ -61,8 +61,8 @@ export default async function ToolPage({ params }: Props) {
           {c.faq.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}
         </div>
       </section>
-      <section className="band on-blue grid gap-x-14 gap-y-4 bg-royal py-[clamp(34px,5vw,68px)] text-white md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] print:hidden">
-        <h2 className={h2}>Next, try these</h2>
+      <section className="band border-t border-line py-14 md:py-16 print:hidden [&_h2]:mb-5">
+        <h2 className={h2}>You may also need</h2>
         <ToolLinks tools={more} />
       </section>
     </>

@@ -37,7 +37,7 @@ function Inner({ tool, initial }: { tool: CalculatorDef; initial: FormState }) {
         {tool.rows && <button type="button" className={button} onClick={() => replace({ ...sampleState(tool), rows: [Object.fromEntries(tool.rows!.fields.map((f) => [f.id, String(f.initial ?? '')]))] })}>Clear all</button>}
         {undo && <button type="button" className={button} onClick={() => change(undo)}>Undo</button>}
       </ToolForm>
-      <div>
+      <div className="md:sticky md:top-6">
         <div id="result" className={panel}>
           {broken ? <p className="font-semibold">Check the highlighted boxes to see your result.</p> : <tool.Result p={parsed} />}
         </div>

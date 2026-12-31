@@ -82,7 +82,7 @@ function Inner({ tool, initial }: { tool: DocumentDef; initial: Shelf }) {
       <div>
         {(!untouched || shelf.docs.length > 1) && (
           <div className="mb-6 flex flex-wrap items-end gap-2.5 border-b border-line pb-6 print:hidden">
-            <label className="grow text-[15px] font-semibold">
+            <label className="grow text-sm font-semibold">
               Your saved {tool.noun}s
               <select className={input} value={shelf.current} onChange={(e) => change({ ...shelf, current: e.target.value })}>
                 {shelf.docs.map((d) => <option key={d.id} value={d.id}>{tool.docLabel(d.form.values)}</option>)}
@@ -98,9 +98,9 @@ function Inner({ tool, initial }: { tool: DocumentDef; initial: Shelf }) {
         </ToolForm>
       </div>
       <div>
-        {untouched && <p className="mb-3 border-l-4 border-royal pl-3 font-semibold print:hidden">This is a sample. Start typing and it becomes yours.</p>}
-        <div id="result" ref={paper} data-sample={untouched || undefined} className="relative rounded-sm border border-line bg-white p-[clamp(18px,3vw,36px)] text-coal wrap-anywhere print:border-0 print:p-0">
-          {untouched && <p className="mb-3 inline-block border-2 border-coal px-2 text-sm font-bold">SAMPLE</p>}
+        {untouched && <p className="mb-3 rounded-lg bg-tint px-4 py-3 text-[15px] font-medium print:hidden">This is a sample. Start typing and it becomes yours.</p>}
+        <div id="result" ref={paper} data-sample={untouched || undefined} className="relative rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgb(0_0_0/.04),0_8px_24px_rgb(0_0_0/.05)] print:shadow-none p-[clamp(18px,3vw,36px)] text-[15px] text-[#17211d] wrap-anywhere print:border-0 print:p-0">
+          {untouched && <p className="mb-3 inline-block rounded-md border border-[#838e88] px-2 py-0.5 text-xs font-bold tracking-wide">SAMPLE</p>}
           {broken ? <p className="font-semibold">Check the highlighted boxes to see your {tool.noun}.</p> : <tool.Result p={parsed} />}
         </div>
         <p role="status" className="sr-only">{said}</p>

@@ -154,3 +154,17 @@ test('everything saved can be deleted from the privacy page', async ({ page }) =
   await expect(page.getByRole('status')).toContainText('Done');
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
 });
+
+test('rarely used boxes stay tucked away until needed', async ({ page }) => {
+  await open(page, '/paye-calculator');
+  const basic = page.getByLabel('Basic salary (% of gross)');
+  await expect(basic).toBeHidden();
+  await page.getByText('More options').click();
+  await basic.fill('90');
+  await expect(page.getByText('Basic is part of basic, housing and transport')).toBeVisible();
+  await basic.fill('50');
+  await expect(basic).toBeVisible();
+  await page.reload();
+  await expect(basic).toHaveValue('50');
+  await expect(basic).toBeVisible();
+});

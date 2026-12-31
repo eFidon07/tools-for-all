@@ -36,12 +36,12 @@ export const tool: CalculatorDef = {
     { id: 'period', label: 'Salary is per', kind: 'select', initial: 'month', options: { month: 'Month', year: 'Year' } },
     { id: 'gross', label: 'Gross salary (₦)', kind: 'money', initial: '500,000', hint: 'You can type 500k or 1.2m.' },
     { id: 'rent', label: 'Rent you pay per year (₦)', kind: 'money', initial: '1,200,000', hint: 'Leave at 0 if you do not pay rent.' },
-    { id: 'homeLoan', label: 'Interest on a loan for your own home, per year (₦)', kind: 'money', initial: '0', hint: 'Interest only, and only for the home you live in.' },
+    { id: 'homeLoan', label: 'Interest on a loan for your own home, per year (₦)', kind: 'money', more: true, initial: '0', hint: 'Interest only, and only for the home you live in.' },
     { id: 'pension', label: 'Deduct 8% pension', kind: 'check', initial: true },
-    { id: 'nhf', label: 'Deduct 2.5% housing fund (NHF)', kind: 'check' },
-    { id: 'bht', label: 'Basic, housing and transport (% of gross)', kind: 'percent', initial: '80', hint: 'Pension is worked out on this part. It is on your payslip.' },
-    { id: 'basic', label: 'Basic salary (% of gross)', kind: 'percent', initial: '40', hint: 'NHF is worked out on basic salary.' },
-    { id: 'insurance', label: 'Health insurance and life assurance per year (₦)', kind: 'money', initial: '0' },
+    { id: 'nhf', label: 'Deduct 2.5% housing fund (NHF)', kind: 'check', more: true },
+    { id: 'bht', label: 'Basic, housing and transport (% of gross)', kind: 'percent', more: true, initial: '80', hint: 'Pension is worked out on this part. It is on your payslip.' },
+    { id: 'basic', label: 'Basic salary (% of gross)', kind: 'percent', more: true, initial: '40', hint: 'NHF is worked out on basic salary.' },
+    { id: 'insurance', label: 'Health insurance and life assurance per year (₦)', kind: 'money', more: true, initial: '0' },
   ],
   check: (p): Record<string, string> => {
     if (p.n.basic > p.n.bht) return { basic: 'Basic is part of basic, housing and transport, so it cannot be the larger figure.' };

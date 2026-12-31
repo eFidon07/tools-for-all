@@ -16,6 +16,8 @@ export interface Field {
   /** Document tools list these as still missing until they are filled in. */
   required?: boolean;
   wide?: boolean;
+  /** Rarely changed, so it sits under "More options". */
+  more?: boolean;
 }
 
 export type Values = Record<string, string | boolean>;
