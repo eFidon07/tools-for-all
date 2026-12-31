@@ -1,0 +1,13 @@
+// Tells Cloudflare Workers to build the site and serve the finished files. Without this file Cloudflare
+// takes the site for a Next.js server app, and the deploy fails.
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "tools-for-all",
+  "compatibility_date": "2026-10-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
