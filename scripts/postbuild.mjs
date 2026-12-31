@@ -1,19 +1,19 @@
-// Runs after every build: writes out/sw.js, which keeps a copy of the site on the visitor's device for offline use.
+// Runs after every build: writes dist/sw.js, which keeps a copy of the site on the visitor's device for offline use.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const out = new URL('../out/', import.meta.url);
-const files = readdirSync(out, { recursive: true, withFileTypes: true })
+const dist = new URL('../dist/', import.meta.url);
+const files = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile())
-  .map((f) => `${f.parentPath}/${f.name}`.replace(/\\/g, '/').split('/out/').pop().replace(/^\/+/, ''));
+  .map((f) => `${f.parentPath}/${f.name}`.replace(/\\/g, '/').split('/dist/').pop().replace(/^\/+/, ''));
 
 const pages = files.filter((f) => /^[^/_]+\.html$/.test(f)).map((f) => (f === 'index.html' ? '/' : `/${f.replace(/\.html$/, '')}`)).filter((p) => p !== '/404');
 // The font comes in several alphabets. Keep the two the site itself uses.
 const assets = files.filter((f) => /^_next\/static\/.*\.(js|css)$/.test(f) || /plus-jakarta-sans-latin(-ext)?-wght-normal.*\.woff2$/.test(f)).map((f) => `/${f}`);
 const hash = createHash('sha256');
-for (const f of files.sort()) if (f !== 'sw.js') hash.update(f).update(readFileSync(new URL(encodeURI(f), out)));
+for (const f of files.sort()) if (f !== 'sw.js') hash.update(f).update(readFileSync(new URL(encodeURI(f), dist)));
 
-writeFileSync(new URL('sw.js', out), `const CACHE = 'site-${hash.digest('hex').slice(0, 12)}';
+writeFileSync(new URL('sw.js', dist), `const CACHE = 'site-${hash.digest('hex').slice(0, 12)}';
 const FILES = ${JSON.stringify([...pages, ...assets])};
 self.addEventListener('install', (e) => {
   self.skipWaiting();

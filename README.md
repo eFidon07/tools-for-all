@@ -11,7 +11,7 @@ You need Node.js 20.9 or newer.
 ```
 npm install
 npm run dev        # work on it at http://localhost:3000
-npm run build      # finished site, written to out/
+npm run build      # finished site, written to dist/
 npm start          # look at the finished site
 ```
 
@@ -26,7 +26,7 @@ GitHub runs all of these on every push.
 ## Launch it
 
 1. Edit `site.config.json`: site name, domain (with https://) and contact email. The build warns you about anything missing.
-2. Connect this repo to a host. Vercel needs no settings. On Netlify or Cloudflare Pages use build command `npm run build` and output folder `out`.
+2. Connect this repo to a host. Vercel needs no settings. On Netlify or Cloudflare Pages use build command `npm run build` and output folder `dist`.
 3. Connect your domain, then submit `https://yourdomain/sitemap.xml` in Google Search Console.
 4. When applying to AdSense, put your `ca-pub-...` ID in `adsenseClient` and rebuild. This adds the ad code, `ads.txt` and the ads section of the privacy page.
 

@@ -8,7 +8,7 @@ export default defineConfig({
   // The offline copy is tested on its own. Elsewhere it would only slow every page down.
   use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block' },
   webServer: {
-    command: 'npm run build && npx serve out -L -l 4173',
+    command: 'npm run build && npx serve dist -L -l 4173',
     url: 'http://localhost:4173',
     env: { VERCEL_PROJECT_PRODUCTION_URL: 'example.com' },
     timeout: 120_000,
