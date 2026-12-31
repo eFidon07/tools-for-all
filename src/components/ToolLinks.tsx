@@ -1,15 +1,14 @@
 import {
-  Banknote, BatteryCharging, BriefcaseBusiness, Calculator, FileCheck, FileText, FileUser, Flag, GraduationCap, HandCoins, House, KeyRound, Mail, Package, PenLine, PiggyBank,
-  Receipt, ReceiptText, Scale, School, Ship, ShoppingBag, Target, Timer, UsersRound, Utensils, WalletCards, type LucideIcon,
+  Banknote, BriefcaseBusiness, Calculator, FileCheck, FileText, FileUser, GraduationCap, HandCoins, House, KeyRound, Mail, PenLine, Percent, PiggyBank,
+  Receipt, ReceiptText, Scale, Ship, ShoppingBag, Sun, Target, Timer, UsersRound, Utensils, WalletCards, type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
 import type { Content } from '@/tools/types';
 
 const ICONS: Record<Content['id'], LucideIcon> = {
-  takehome: Banknote, loan: HandCoins, savings: PiggyBank, vat: ShoppingBag, split: Utensils, group: UsersRound, rent: House, rentreceipt: KeyRound, power: BatteryCharging,
+  takehome: Banknote, loan: HandCoins, savings: PiggyBank, vat: ShoppingBag, split: Utensils, group: UsersRound, rent: House, rentreceipt: KeyRound, power: Sun,
   rate: Timer, selftax: Calculator, quote: PenLine, invoice: ReceiptText, receipt: Receipt, contract: FileText, payslip: WalletCards, margin: Scale, landed: Ship,
-  cgpa: GraduationCap, target: Target, exam: FileCheck, offers: BriefcaseBusiness, cv: FileUser, cover: Mail,
-  paye: Flag, duty: Package, jamb: School,
+  cgpa: GraduationCap, target: Target, weighted: Percent, exam: FileCheck, offers: BriefcaseBusiness, cv: FileUser, cover: Mail,
 };
 
 export function ToolLink({ tool: t }: { tool: Content }) {

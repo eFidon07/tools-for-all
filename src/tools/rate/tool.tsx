@@ -11,7 +11,7 @@ export const tool: CalculatorDef = {
   kind: 'calculator',
   fields: [
     { id: 'income', label: 'Take-home pay you want per year ({cur})', kind: 'money', initial: '30,000' },
-    { id: 'costs', label: 'Business costs per year ({cur})', kind: 'money', initial: '3,000', hint: 'Laptop, internet, power, software, platform fees.' },
+    { id: 'costs', label: 'Business costs per year ({cur})', kind: 'money', initial: '3,000', hint: 'Equipment, software, insurance, platform fees.' },
     { id: 'tax', label: 'Tax to set aside (%)', kind: 'percent', initial: '18', max: 90, hint: 'Charged on your profit, after business costs.' },
     { id: 'hours', label: 'Working hours per week', kind: 'number', initial: '40', min: 1, max: 168 },
     { id: 'days', label: 'Working days per week', kind: 'number', initial: '5', min: 1, max: 7 },

@@ -1,7 +1,6 @@
 import type { ToolId } from '@/components/ToolRunner';
-import type { RateInfo } from '@/lib/rates';
 
-export type GroupId = 'money' | 'work' | 'study' | 'nigeria';
+export type GroupId = 'money' | 'work' | 'study';
 
 /** The words on a tool page. */
 export interface Content {
@@ -20,5 +19,4 @@ export interface Content {
   faq: [question: string, answer: string][];
   /** Other words people search for, for the homepage search. */
   words?: string;
-  rates?: RateInfo;
 }

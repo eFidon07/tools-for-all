@@ -1,37 +1,7 @@
 // Pure sums. No page code in here, so every one can be tested on its own.
 import { decimals } from './format';
-import { TAX } from './rates';
 
 const atLeast0 = (v: number) => Math.max(0, v);
-
-export interface PayeInput {
-  period: string;
-  gross: number;
-  rent: number;
-  pension: boolean;
-  nhf: boolean;
-  bht: number;
-  basic: number;
-  insurance: number;
-  homeLoan: number;
-}
-export function paye(i: PayeInput) {
-  const gross = i.period === 'year' ? i.gross : i.gross * 12;
-  const pension = i.pension ? (gross * i.bht * TAX.pensionRate) / 1e4 : 0;
-  const nhf = i.nhf ? (gross * i.basic * TAX.nhfRate) / 1e4 : 0;
-  const relief = Math.min((i.rent * TAX.rentReliefRate) / 100, TAX.rentReliefCap);
-  const exempt = gross <= TAX.minimumWageMonth * 12;
-  const taxable = exempt ? 0 : atLeast0(gross - pension - nhf - i.insurance - i.homeLoan - relief);
-  let left = taxable;
-  const bands = TAX.bands.map(([size, rate]) => {
-    const part = Math.min(left, size);
-    left -= part;
-    return { size, rate, part, tax: (part * rate) / 100 };
-  });
-  const tax = bands.reduce((sum, b) => sum + b.tax, 0);
-  // Rent and home loan interest lower the tax but are not taken out of the pay itself.
-  return { gross, pension, nhf, relief, exempt, taxable, bands, tax, net: gross - pension - nhf - i.insurance - tax };
-}
 
 export function rent(i: { rent: number; perYear: number; upfront: number; agency: number; legal: number; deposit: number; moving: number; service: number; saved: number; months: number }) {
   const year = i.rent * i.perYear;
@@ -83,19 +53,6 @@ export function loan(i: { amount: number; rate: number; per: string; months: num
   };
 }
 
-export function duty(i: { fob: number; freight: number; insurance: number; fx: number; duty: number; levy: number; surcharge: number; fobLevy: number; ecowas: number; vat: number }) {
-  const fob = i.fob * i.fx;
-  const cif = (i.fob + i.freight + i.insurance) * i.fx;
-  const duty = (cif * i.duty) / 100;
-  const levy = (cif * i.levy) / 100;
-  const surcharge = (duty * i.surcharge) / 100;
-  const fobLevy = (fob * i.fobLevy) / 100;
-  const ecowas = (cif * i.ecowas) / 100;
-  const vat = ((cif + duty + levy + surcharge + fobLevy + ecowas) * i.vat) / 100;
-  const total = duty + levy + surcharge + fobLevy + ecowas + vat;
-  return { cif, duty, levy, surcharge, fobLevy, ecowas, vat, total, landed: cif + total };
-}
-
 export function rate(i: { income: number; costs: number; tax: number; hours: number; days: number; billable: number; off: number }) {
   // Tax applies to profit, so business costs are added after the tax step.
   const beforeTax = i.income / (1 - i.tax / 100);
@@ -118,17 +75,17 @@ export function invoice(i: { rows: { qty: number; price: number }[]; discount: n
 }
 
 /** Grade points on common scales. Schools differ, so the page tells people to check theirs. */
-export const SCALES: Record<string, { name: string; max: number; points: Record<string, number>; classes?: [number, string][] }> = {
-  '4us': { name: '4.0 scale with plus and minus', max: 4, points: { 'A+': 4, A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0 } },
+const PLUS_MINUS = { A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0 };
+export const SCALES: Record<string, { name: string; max: number; points: Record<string, number> }> = {
+  '4us': { name: '4.0 scale with plus and minus', max: 4, points: { 'A+': 4, ...PLUS_MINUS } },
   4: { name: '4.0 scale, whole letters', max: 4, points: { A: 4, B: 3, C: 2, D: 1, F: 0 } },
-  5: {
-    name: '5.0 scale (Nigeria)', max: 5, points: { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 },
-    classes: [[4.5, 'First class'], [3.5, 'Second class upper'], [2.4, 'Second class lower'], [1.5, 'Third class'], [1, 'Pass']],
-  },
-  10: { name: '10-point scale (India)', max: 10, points: { O: 10, 'A+': 9, A: 8, 'B+': 7, B: 6, C: 5, P: 4, F: 0 } },
+  43: { name: '4.3 scale (A+ is 4.3)', max: 4.3, points: { 'A+': 4.3, ...PLUS_MINUS } },
+  5: { name: '5.0 scale, whole letters', max: 5, points: { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 } },
+  '5pm': { name: '5.0 scale with plus and minus', max: 5, points: { 'A+': 5, A: 5, 'A-': 4.5, 'B+': 4, B: 3.5, 'B-': 3, 'C+': 2.5, C: 2, 'D+': 1.5, D: 1, F: 0 } },
+  10: { name: '10-point scale, O to F', max: 10, points: { O: 10, 'A+': 9, A: 8, 'B+': 7, B: 6, C: 5, P: 4, F: 0 } },
 };
 export function cgpa(i: { scale: string; previous: number; previousUnits: number; rows: { units: number; grade: string }[] }) {
-  const { points: table, classes } = SCALES[i.scale];
+  const { points: table } = SCALES[i.scale];
   let units = 0;
   let points = 0;
   for (const r of i.rows) {
@@ -137,15 +94,15 @@ export function cgpa(i: { scale: string; previous: number; previousUnits: number
   }
   const totalUnits = units + i.previousUnits;
   const cgpa = totalUnits ? (points + i.previous * i.previousUnits) / totalUnits : 0;
-  const shown = Math.round(cgpa * 100) / 100;
-  const degree = classes && (classes.find(([min]) => shown >= min)?.[1] ?? 'Below the pass mark');
-  return { units, points: Math.round(points * 100) / 100, gpa: units ? points / units : 0, cgpa: shown, totalUnits, degree };
+  return { units, points: Math.round(points * 100) / 100, gpa: units ? points / units : 0, cgpa: Math.round(cgpa * 100) / 100, totalUnits };
 }
 
-export function jamb(i: { jamb: number; post: number; postMax: number; olevel: number; olevelMax: number; jambShare: number; postShare: number; olevelShare: number }) {
-  const share = (score: number, max: number, weight: number) => (max ? (score / max) * weight : 0);
-  const parts = { jamb: share(i.jamb, 400, i.jambShare), post: share(i.post, i.postMax, i.postShare), olevel: share(i.olevel, i.olevelMax, i.olevelShare) };
-  return { ...parts, total: parts.jamb + parts.post + parts.olevel };
+/** Each score as a share of its own maximum, times what it counts for. */
+export function weightedGrade(rows: { score: number; max: number; weight: number }[]) {
+  const parts = rows.map((r) => (r.score / r.max) * r.weight);
+  const earned = parts.reduce((s, x) => s + x, 0);
+  const weight = rows.reduce((s, r) => s + r.weight, 0);
+  return { parts, earned, weight, average: weight ? (earned / weight) * 100 : 0 };
 }
 
 /** Finds the gross figure that leaves `target`, by narrowing down. Null when no gross figure can. */

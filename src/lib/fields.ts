@@ -71,7 +71,7 @@ function plainDigits(t: string): string | null {
 }
 
 /**
- * Reads what people really type: "500,000", "₦500k", "1.2m", "7.5%".
+ * Reads what people really type: "500,000", "$500k", "1.2m", "7.5%".
  * Blank counts as 0. Returns null when it is not a number, rather than guessing.
  */
 export function parseNumber(text: string, kind: Kind = 'money'): number | null {
@@ -102,7 +102,7 @@ const MAX_MONEY = 1e12;
 
 export function numberError(f: Field, text: string): string | null {
   const n = parseNumber(text, f.kind);
-  if (n === null && /^\D*\d+,\d{1,2}\D*$/.test(text)) return 'Use a full stop for decimals, such as 1.50, and leave out the comma.';
+  if (n === null && /^\D*\d+,\d{1,2}\D*$/.test(text)) return 'Use a dot for decimals, such as 1.50, and leave out the comma.';
   if (n === null) return f.kind === 'money' ? 'Enter an amount, such as 500,000 or 500k.' : 'Enter a number.';
   const min = f.min ?? 0;
   const max = f.max ?? (f.kind === 'percent' ? 100 : MAX_MONEY);

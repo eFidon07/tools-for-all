@@ -46,8 +46,7 @@ function Inner({ tool, start, leaveShared }: { tool: CalculatorDef; start: Openi
   const [undo, setUndo] = useState<FormState | null>(null);
 
   // A shared link keeps its own currency until the visitor picks another.
-  const site = start.sharedCurrency && siteCurrency === openedWith ? start.sharedCurrency : siteCurrency;
-  const cur = tool.currency ?? site;
+  const cur = start.sharedCurrency && siteCurrency === openedWith ? start.sharedCurrency : siteCurrency;
   const state = form ?? sampleState(tool, cur);
   const { parsed, errors } = evaluate(tool, state, cur);
   const broken = Object.keys(errors).length > 0;

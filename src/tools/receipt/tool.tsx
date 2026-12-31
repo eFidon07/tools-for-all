@@ -3,7 +3,7 @@ import { money } from '@/lib/format';
 import type { DocumentDef } from '@/lib/tool';
 import { currencyField, DateLine, DocHeader, fromField, logoField, nextNumber, taxIdField } from '../sales';
 
-export const METHODS = { transfer: 'Bank transfer', cash: 'Cash', card: 'Card', mobile: 'Mobile money', cheque: 'Cheque', other: 'Other' };
+export const METHODS = { transfer: 'Bank transfer', cash: 'Cash', card: 'Card', mobile: 'Mobile money or digital wallet', cheque: 'Cheque', other: 'Other' };
 
 export const tool: DocumentDef = {
   id: 'receipt',

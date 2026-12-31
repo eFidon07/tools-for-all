@@ -34,7 +34,7 @@ function Inner({ tool, site, initial }: { tool: DocumentDef; site: string; initi
       setShelf({ ...shelf, docs: shelf.docs.map((d) => (d.id === shelf.current ? { ...d, form: { ...state, values: { ...state.values, cur: site } } } : d)) });
     }
   }
-  const cur = currencyOf(tool, state, site);
+  const cur = currencyOf(state, site);
   const { parsed, errors } = evaluate(tool, untouched ? documentSample(tool, state) : state, site);
   const broken = Object.keys(errors).length > 0;
   const gaps = untouched || broken ? [] : missing(tool, state);

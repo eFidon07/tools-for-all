@@ -9,12 +9,12 @@ export const tool: DocumentDef = {
   kind: 'document',
   noun: 'CV',
   fields: [
-    { id: 'name', label: 'Full name', kind: 'text', example: 'Amara Osei', required: true },
+    { id: 'name', label: 'Full name', kind: 'text', example: 'Maya Chen', required: true },
     { id: 'title', label: 'Job title', kind: 'text', example: 'Customer support specialist' },
-    { id: 'contact', label: 'Phone, email, city', kind: 'text', example: 'amara@example.com, Toronto', required: true, wide: true },
+    { id: 'contact', label: 'Phone, email, city', kind: 'text', example: 'maya@example.com, Toronto', required: true, wide: true },
     { id: 'summary', label: 'Summary', kind: 'area', example: 'Support specialist with four years in fintech and retail. Known for clear writing and quick, calm problem solving.' },
     { id: 'skills', label: 'Skills, separated by commas', kind: 'area', example: 'Zendesk, Live chat, Excel, Conflict resolution, French and English' },
-    { id: 'edu', label: 'Education, one per line', kind: 'area', example: 'BSc Mass Communication, second class upper, 2021' },
+    { id: 'edu', label: 'Education, one per line', kind: 'area', example: 'BA Communications, 2021' },
   ],
   rows: {
     label: 'Work experience', add: 'Add job', noun: 'job',

@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { site } from '@/lib/site';
 import { contents } from '@/tools';
 
-// The picture shown when a page is shared on WhatsApp or social media: /og/paye-calculator.png
+// The picture shown when a page is shared on WhatsApp or social media: /og/loan-calculator.png
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 export const generateStaticParams = () => ['home', ...contents.map((c) => c.slug)].map((name) => ({ file: `${name}.png` }));

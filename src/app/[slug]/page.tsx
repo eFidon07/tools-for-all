@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { ToolLinks } from '@/components/ToolLinks';
 import { ToolRunner } from '@/components/ToolRunner';
 import { h1, h2, lead, PageHeader } from '@/components/PageHeader';
-import { longDate } from '@/lib/format';
 import { pageMetadata } from '@/lib/metadata';
 import { site } from '@/lib/site';
 import { contents, findTool, groups } from '@/tools';
@@ -47,14 +46,6 @@ export default async function ToolPage({ params }: Props) {
           <h2 className={h2}>How it works</h2>
           {c.how.map((x) => <p key={x}>{x}</p>)}
           {c.example && <><h3>Worked example</h3><p>{c.example}</p></>}
-          {c.rates && (
-            <div data-testid="rates" className="mt-8 rounded-xl bg-tint px-5 pt-4 pb-5 text-sm">
-              <p><b>Rates last checked: {longDate(c.rates.checked)}.</b> {c.rates.note}</p>
-              <ul className="list-disc pl-5">
-                {c.rates.sources.map((s) => <li key={s.url}><a href={s.url} className="text-accent underline">{s.label}</a></li>)}
-              </ul>
-            </div>
-          )}
         </div>
         <div>
           <h2 className={h2}>Common questions</h2>

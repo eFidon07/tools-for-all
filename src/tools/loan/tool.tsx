@@ -15,7 +15,7 @@ export const tool: CalculatorDef = {
     { id: 'amount', label: 'Loan amount ({cur})', kind: 'money', initial: '10,000' },
     { id: 'rate', label: 'Interest rate (%)', kind: 'percent', initial: '12', max: 1000 },
     { id: 'per', label: 'Rate is per', kind: 'select', initial: 'year', options: { month: 'Month', year: 'Year' } },
-    { id: 'months', label: 'Repayment months', kind: 'number', initial: '12', min: 1, max: 360, whole: true },
+    { id: 'months', label: 'Repayment months', kind: 'number', initial: '12', min: 1, max: 480, whole: true },
     { id: 'method', label: 'Interest type', kind: 'select', initial: 'reducing', options: { reducing: 'Reducing balance', flat: 'Flat rate' }, hint: 'Ask the lender. Flat costs more at the same rate.' },
     { id: 'fee', label: 'Upfront fees (% of loan)', kind: 'percent', initial: '1', max: 90 },
   ],

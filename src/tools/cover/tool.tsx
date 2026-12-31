@@ -7,8 +7,8 @@ export const tool: DocumentDef = {
   kind: 'document',
   noun: 'cover letter',
   fields: [
-    { id: 'name', label: 'Your name', kind: 'text', example: 'Amara Osei', required: true },
-    { id: 'contact', label: 'Phone, email, city', kind: 'text', example: 'amara@example.com, Toronto', required: true },
+    { id: 'name', label: 'Your name', kind: 'text', example: 'Maya Chen', required: true },
+    { id: 'contact', label: 'Phone, email, city', kind: 'text', example: 'maya@example.com, Toronto', required: true },
     { id: 'role', label: 'Job you want', kind: 'text', example: 'Customer Support Lead', required: true },
     { id: 'company', label: 'Company', kind: 'text', example: 'Northwind', required: true },
     { id: 'person', label: 'Who will read it', kind: 'text', example: 'Ms Patel', hint: 'Leave blank if you do not know.' },

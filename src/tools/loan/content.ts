@@ -12,12 +12,12 @@ const flat = loan({ ...input, method: 'flat' });
 export const content: Content = {
   id: 'loan', slug: 'loan-calculator', group: 'money', words: 'borrow interest apr repayment mortgage car credit',
   name: 'Loan repayment calculator',
-  short: 'Compare flat and reducing-balance interest before you borrow.',
-  title: 'Loan Calculator: Flat vs Reducing Balance and True Cost',
+  short: 'See the monthly payment and the true cost before you borrow.',
+  title: 'Loan Calculator: Monthly Payment, Interest and True Cost',
   description: 'Work out monthly loan repayments in any currency, compare flat and reducing-balance interest, and see the true yearly cost with fees.',
   how: [
-    'With a reducing balance, interest is charged only on what you still owe, so the interest part of each payment shrinks. With a flat rate, interest is charged on the full original loan every month, even when most of it is paid back.',
-    'Many quick-loan offers quote a monthly rate because it sounds small. The true yearly cost counts the interest, the upfront fees and compounding in one figure, so you can compare any two loans fairly.',
+    'Most bank loans, car loans and mortgages use a reducing balance, also called an amortising loan. Interest is charged only on what you still owe, so the interest part of each payment shrinks. With a flat rate, interest is charged on the full original loan every month, even when most of it is paid back.',
+    'Some lenders quote a monthly rate because it sounds small. The true yearly cost counts the interest, the upfront fees and compounding in one figure, so you can compare any two loans fairly.',
   ],
   example: `$10,000 over 12 months at 12% a year costs ${$(l.pay)} a month on a reducing balance, or ${$(l.interest)} in interest. The same 12% as a flat rate costs ${$(flat.pay)} a month and ${$(flat.interest)} in interest. With a 1% fee, the true yearly cost is ${yearly(l.yearlyCost)} for the first and ${yearly(flat.yearlyCost)} for the second.`,
   faq: [

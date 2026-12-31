@@ -8,7 +8,7 @@ export const tool: DocumentDef = {
   kind: 'document',
   noun: 'contract',
   fields: [
-    { id: 'freelancer', label: 'Freelancer', kind: 'text', example: 'Ade Studio', required: true },
+    { id: 'freelancer', label: 'Freelancer', kind: 'text', example: 'Juniper Studio', required: true },
     { id: 'client', label: 'Client', kind: 'text', example: 'Northwind Bakery', required: true },
     { id: 'date', label: 'Start date', kind: 'date' },
     { id: 'end', label: 'Delivery date', kind: 'date' },

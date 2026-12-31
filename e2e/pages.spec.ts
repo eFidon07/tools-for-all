@@ -40,10 +40,3 @@ test('unknown addresses get the 404 page', async ({ page }) => {
   expect(response!.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('We could not find that page');
 });
-
-test('tax and customs pages show when rates were checked', async ({ page }) => {
-  for (const c of contents.filter((x) => x.rates)) {
-    await page.goto(`/${c.slug}`);
-    await expect(page.getByTestId('rates')).toContainText('Rates last checked');
-  }
-});
