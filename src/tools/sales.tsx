@@ -9,7 +9,7 @@ import type { RowsDef } from '@/lib/tool';
 
 export const logoField: Field = { id: 'logo', label: 'Your logo (optional)', kind: 'image', hint: 'It stays on your device.' };
 export const currencyField: Field = { id: 'cur', label: 'Currency', kind: 'select', initial: 'USD', options: CURRENCIES };
-export const fromField: Field = { id: 'from', label: 'From', kind: 'area', example: 'Ade Studio\n12 Hill Road, Accra', required: true };
+export const fromField: Field = { id: 'from', label: 'From', kind: 'area', example: 'Juniper Studio\n12 Hill Road, Toronto', required: true };
 export const toField: Field = { id: 'to', label: 'Bill to', kind: 'area', example: 'Northwind Bakery\nLeeds, UK', required: true };
 export const taxIdField: Field = { id: 'taxId', label: 'Your tax or VAT number (optional)', kind: 'text', example: '', more: true };
 

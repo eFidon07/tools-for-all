@@ -10,7 +10,7 @@ export default function Terms() {
     <TextPage title="Terms of use">
       <p>By using {site.name} you agree to these terms. If you do not agree, please do not use the site.</p>
       <h2>Estimates, not advice</h2>
-      <p>The tools give estimates for planning. They are not tax, legal, financial or admissions advice. Laws, rates and school formulas change, and your own case may differ. Check important figures with the office concerned or a qualified professional before you act on them.</p>
+      <p>The tools give estimates for planning. They are not tax, legal, or financial advice. Laws, rates and grading rules differ between countries and change, and your own case may differ. Check important figures with the office concerned or a qualified professional before you act on them.</p>
       <h2>Documents you make</h2>
       <p>Invoices, receipts, payslips, contracts, letters and CVs you create here are yours. You are responsible for what you put in them and for checking that they suit your purpose. Rules for these documents differ by country. The contract is a general template, so ask a lawyer to review it for large or unusual jobs.</p>
       <h2>Fair use</h2>

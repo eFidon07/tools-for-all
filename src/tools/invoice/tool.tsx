@@ -16,7 +16,7 @@ export const tool: DocumentDef = {
     { id: 'due', label: 'Payment due', kind: 'date' },
     { id: 'bank', label: 'Bank', kind: 'text', example: 'Sample Bank', required: true },
     { id: 'account', label: 'Account number or IBAN', kind: 'text', example: '0000000000', required: true },
-    { id: 'holder', label: 'Account name', kind: 'text', example: 'Ade Studio', required: true, wide: true },
+    { id: 'holder', label: 'Account name', kind: 'text', example: 'Juniper Studio', required: true, wide: true },
     { id: 'notes', label: 'Notes', kind: 'area', example: 'Please use the invoice number as your payment reference.' },
     { id: 'discount', label: 'Discount (%)', kind: 'percent', initial: '0', more: true },
     { id: 'tax', label: 'VAT or sales tax (%)', kind: 'percent', initial: '0', more: true },

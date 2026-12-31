@@ -31,13 +31,11 @@ const TOOLS = {
   landed: dynamic(() => import('@/tools/landed/tool').then(run)),
   cgpa: dynamic(() => import('@/tools/cgpa/tool').then(run)),
   target: dynamic(() => import('@/tools/target/tool').then(run)),
+  weighted: dynamic(() => import('@/tools/weighted/tool').then(run)),
   exam: dynamic(() => import('@/tools/exam/tool').then(run)),
   offers: dynamic(() => import('@/tools/offers/tool').then(run)),
   cv: dynamic(() => import('@/tools/cv/tool').then(run)),
   cover: dynamic(() => import('@/tools/cover/tool').then(run)),
-  paye: dynamic(() => import('@/tools/paye/tool').then(run)),
-  duty: dynamic(() => import('@/tools/duty/tool').then(run)),
-  jamb: dynamic(() => import('@/tools/jamb/tool').then(run)),
 };
 export type ToolId = keyof typeof TOOLS;
 

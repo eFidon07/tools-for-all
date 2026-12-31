@@ -12,10 +12,10 @@ async function open(page: Page, path: string) {
 }
 
 test('reads 500k and 1.2m the way people mean them', async ({ page }) => {
-  await open(page, '/paye-calculator');
-  const gross = page.getByLabel('Gross salary (₦)');
+  await open(page, '/vat-calculator');
+  const gross = page.getByLabel('Price before tax ($)');
   await gross.fill('500k');
-  await expect(answer(page)).toHaveText('₦404,860');
+  await expect(answer(page)).toHaveText('$600,000.00');
   await gross.blur();
   await expect(gross).toHaveValue('500,000');
   await gross.fill('-5');
@@ -24,11 +24,11 @@ test('reads 500k and 1.2m the way people mean them', async ({ page }) => {
   await expect(answer(page)).toHaveCount(0);
 });
 
-test('an impossible CGPA gets a message, not a first class', async ({ page }) => {
+test('an impossible GPA gets a message, not a result', async ({ page }) => {
   await open(page, '/gpa-calculator');
   await page.getByLabel('GPA before this term').fill('9');
   await expect(page.getByText('This cannot be more than 4 on this scale.')).toBeVisible();
-  await expect(page.locator('#result')).not.toContainText('First class');
+  await expect(answer(page)).toHaveCount(0);
 });
 
 test('the loan schedule opens on the first click after an edit, and stays open', async ({ page }) => {
@@ -66,11 +66,11 @@ test('an invoice starts as a marked sample and never mixes sample details with y
   const paper = page.locator('#result');
   const print = page.getByRole('button', { name: 'Print or save as PDF' });
   await expect(paper).toContainText('SAMPLE');
-  await expect(paper).toContainText('Ade Studio');
+  await expect(paper).toContainText('Juniper Studio');
   await expect(print).toBeDisabled();
   await page.getByLabel('From').fill('Bola Designs');
   await expect(paper).not.toContainText('SAMPLE');
-  await expect(paper).not.toContainText(/Ade Studio|Northwind|Sample Bank/);
+  await expect(paper).not.toContainText(/Juniper Studio|Northwind|Sample Bank/);
   await expect(page.getByTestId('missing')).toContainText('bill to');
   await page.getByLabel('Bill to').fill('Acme');
   await page.getByLabel('Description').fill('Logo');
@@ -121,21 +121,20 @@ test('contract and CV print only what was typed', async ({ page }) => {
   await page.emulateMedia({ media: 'screen' });
   await open(page, '/cv-builder');
   await page.getByLabel('Full name').fill('Tola Ade');
-  await expect(page.locator('#result')).not.toContainText('Amara');
+  await expect(page.locator('#result')).not.toContainText('Maya');
 });
 
 test('rarely used boxes stay tucked away until needed', async ({ page }) => {
-  await open(page, '/paye-calculator');
-  const basic = page.getByLabel('Basic salary (% of gross)');
-  await expect(basic).toBeHidden();
+  await open(page, '/take-home-pay-calculator');
+  const credit = page.getByLabel('Tax credit or rebate for a year ($)');
+  await expect(credit).toBeHidden();
   await page.getByText('More options').click();
-  await basic.fill('90');
-  await expect(page.getByText('Basic is part of basic, housing and transport')).toBeVisible();
-  await basic.fill('50');
-  await expect(basic).toBeVisible();
+  await credit.fill('-1');
+  await expect(page.getByText('This cannot be below 0.')).toBeVisible();
+  await credit.fill('50');
   await page.reload();
-  await expect(basic).toHaveValue('50');
-  await expect(basic).toBeVisible();
+  await expect(credit).toHaveValue('50');
+  await expect(credit).toBeVisible();
 });
 
 test('every calculator prints its answer without the form or menus', async ({ page }) => {
@@ -162,8 +161,6 @@ test.describe('currency', () => {
     await open(page, '/invoice-generator');
     await expect(page.getByLabel('Currency', { exact: true }).last()).toHaveValue('GBP');
     await expect(answer(page)).toContainText('£');
-    await open(page, '/paye-calculator');
-    await expect(answer(page)).toContainText('₦');
   });
   test.describe('abroad', () => {
     test.use({ timezoneId: 'Africa/Lagos' });

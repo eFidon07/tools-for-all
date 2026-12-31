@@ -12,7 +12,7 @@ export const tool: CalculatorDef = {
   id: 'target',
   kind: 'calculator',
   fields: [
-    { id: 'max', label: 'Highest grade point at your school', kind: 'select', initial: '4', options: { 4: '4.0', 5: '5.0', 7: '7.0', 10: '10' } },
+    { id: 'max', label: 'Highest grade point at your school', kind: 'select', initial: '4', options: { 4: '4.0', 4.3: '4.3', 5: '5.0', 7: '7.0', 10: '10' } },
     { id: 'target', label: 'Average you want to finish with', kind: 'number', initial: '3.5', max: 10 },
     { id: 'current', label: 'Your average now', kind: 'number', initial: '3.2', max: 10 },
     { id: 'done', label: 'Credits or units done', kind: 'number', initial: '60', max: 2000 },

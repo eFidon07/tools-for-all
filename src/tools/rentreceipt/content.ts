@@ -12,7 +12,7 @@ export const content: Content = {
     'Tenants can fill it in and ask the landlord to sign. Start a new one each time you pay, and the names, address and rent carry over.',
   ],
   faq: [
-    ['Why would I need one?', 'Some countries, including Nigeria and India, give tax relief on rent and may ask for proof. Visa offices, lenders and new landlords ask for it too.'],
+    ['Why would I need one?', 'Some countries give tax relief on rent and may ask for proof. Visa offices, lenders and new landlords ask for it too.'],
     ['Can a tenant sign it?', 'No. It is the landlord or agent confirming they were paid, so they must sign. Never fill in rent that was not paid.'],
     ['Does it need a stamp?', 'In some places, yes, above a certain amount. Check the rule where you live.'],
   ],

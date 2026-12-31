@@ -41,14 +41,14 @@ export const tool: CalculatorDef = {
   },
   headline: (p) => {
     const r = result(p);
-    return r.totalUnits ? `Your GPA is ${r.cgpa.toFixed(2)}${r.degree ? `, ${r.degree}` : ''}.` : 'Enter your course credits.';
+    return r.totalUnits ? `Your GPA is ${r.cgpa.toFixed(2)}.` : 'Enter your course credits.';
   },
   Result: ({ p }) => {
     const r = result(p);
     if (!r.totalUnits) return <p className="font-semibold">Enter the credits and grade for each course to see your GPA.</p>;
     return (
       <>
-        <Big label="Your overall GPA" value={r.cgpa.toFixed(2)} note={r.degree} />
+        <Big label="Your overall GPA" value={r.cgpa.toFixed(2)} />
         <List items={[
           ['GPA this term', r.gpa.toFixed(2)],
           ['Grade points this term', r.points],

@@ -20,8 +20,6 @@ interface Base {
   id: string;
   fields: Field[];
   rows?: RowsDef;
-  /** Set on tools for one country, whose currency never changes. */
-  currency?: string;
   /** Problems that involve more than one box. Only called when every box is valid on its own. */
   check?: (p: Parsed) => Errors;
   /** One line, read out by screen readers when the result changes and used when sharing. */
@@ -52,9 +50,9 @@ export type ToolDef = CalculatorDef | DocumentDef;
 
 export const newRow = (tool: ToolDef) => initialValues(tool.rows!.fields) as Record<string, string>;
 
-/** The currency for this form: fixed by the tool, chosen in the document, or chosen for the whole site. */
-export const currencyOf = (tool: ToolDef, state: FormState, site: string) =>
-  tool.currency ?? (isCurrency(state.values.cur) ? state.values.cur : site);
+/** The currency for this form: chosen in the document, or for the whole site. */
+export const currencyOf = (state: FormState, site: string) =>
+  isCurrency(state.values.cur) ? state.values.cur : site;
 
 function scaled<T extends Values>(fields: Field[], v: T, cur: string): T {
   const scale = sampleScale(cur);
@@ -68,8 +66,7 @@ function scaled<T extends Values>(fields: Field[], v: T, cur: string): T {
 }
 
 /** What a calculator opens with: working sample figures, sized to suit the currency. */
-export function sampleState(tool: ToolDef, site = DEFAULT_CURRENCY): FormState {
-  const cur = tool.currency ? DEFAULT_CURRENCY : site;
+export function sampleState(tool: ToolDef, cur = DEFAULT_CURRENCY): FormState {
   return { values: scaled(tool.fields, initialValues(tool.fields), cur), rows: (tool.rows?.example ?? []).map((r) => scaled(tool.rows!.fields, r, cur)) };
 }
 
@@ -94,13 +91,13 @@ export function isUntouched(tool: DocumentDef, state: FormState) {
 
 /** Example text in place of empty boxes, for the preview shown before anything is typed. */
 export function documentSample(tool: DocumentDef, state: FormState): FormState {
-  const cur = currencyOf(tool, state, DEFAULT_CURRENCY);
+  const cur = currencyOf(state, DEFAULT_CURRENCY);
   const values = Object.fromEntries(tool.fields.map((f) => [f.id, f.example ?? state.values[f.id]]));
   return { values: scaled(tool.fields, values, cur), rows: (tool.rows?.example ?? []).map((r) => scaled(tool.rows!.fields, r, cur)) };
 }
 
 export function evaluate(tool: ToolDef, state: FormState, site = DEFAULT_CURRENCY) {
-  const { parsed, errors } = parseForm(tool.fields, tool.rows?.fields ?? [], state, currencyOf(tool, state, site));
+  const { parsed, errors } = parseForm(tool.fields, tool.rows?.fields ?? [], state, currencyOf(state, site));
   return { parsed, errors: Object.keys(errors).length ? errors : (tool.check?.(parsed) ?? {}) };
 }
 

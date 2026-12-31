@@ -14,7 +14,6 @@ const noMinusZero = (v: number) => (Math.abs(v) < 1e-9 ? 0 : v);
 export const money = (code: string, v: number) => formatter(code, false).format(noMinusZero(v));
 /** Rounded to whole units, for yearly and monthly figures. */
 export const whole = (code: string, v: number) => formatter(code, true).format(noMinusZero(Math.round(v)));
-export const naira = (v: number) => whole('NGN', v);
 export const symbol = (code: string) => formatter(code, true).formatToParts(0).find((p) => p.type === 'currency')!.value;
 /** How many decimals the currency has: 2 for dollars, 0 for yen, 3 for Kuwaiti dinar. */
 export const decimals = (code: string) => formatter(code, false).resolvedOptions().maximumFractionDigits ?? 2;

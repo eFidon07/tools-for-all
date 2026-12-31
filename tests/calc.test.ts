@@ -1,32 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  bandTax, cgpa, duty, examNeeded, gpaTarget, groupSavings, invoice, jamb, landed, loan, margin, offer, paye, payslip, power, rate, rent, salesTax, savings, selfEmployed, solveGross,
-  splitBill, takeHome,
+  bandTax, cgpa, examNeeded, gpaTarget, groupSavings, invoice, landed, loan, margin, offer, payslip, power, rate, rent, salesTax, savings, selfEmployed, solveGross,
+  splitBill, takeHome, weightedGrade,
 } from '@/lib/calc';
-
-describe('paye', () => {
-  const base = { period: 'year', gross: 6e6, rent: 1.2e6, pension: true, nhf: false, bht: 80, basic: 40, insurance: 0, homeLoan: 0 };
-  it('matches the published example', () => {
-    expect(paye(base).tax).toBeCloseTo(757_680);
-    expect(paye(base).net).toBeCloseTo(4_858_320);
-  });
-  it('gives the same answer for monthly and yearly salaries', () => expect(paye({ ...base, period: 'month', gross: 5e5 })).toEqual(paye(base)));
-  it('uses every band and caps rent relief', () => {
-    const r = paye({ ...base, gross: 6e7, pension: false, rent: 9e6 });
-    expect(r.relief).toBe(500_000);
-    expect(r.tax).toBeCloseTo(330_000 + 1_620_000 + 2_730_000 + 5_750_000 + 9.5e6 * 0.25);
-  });
-  it('charges nothing at the minimum wage, and something just above it', () => {
-    expect(paye({ ...base, gross: 840_000, pension: false, rent: 0 }).tax).toBe(0);
-    expect(paye({ ...base, gross: 841_200, pension: false, rent: 0 }).tax).toBeCloseTo(6180);
-  });
-  it('takes NHF from basic salary', () => expect(paye({ ...base, nhf: true }).nhf).toBeCloseTo(60_000));
-  it('lowers tax, but not pay, for home loan interest', () => {
-    const r = paye({ ...base, homeLoan: 100_000 });
-    expect(r.tax).toBeCloseTo(757_680 - 18_000);
-    expect(r.net).toBeCloseTo(4_858_320 + 18_000);
-  });
-});
 
 describe('rent', () => {
   const base = { rent: 1200, perYear: 12, upfront: 1, agency: 0, legal: 0, deposit: 1200, moving: 400, service: 0, saved: 800, months: 4 };
@@ -36,6 +12,7 @@ describe('rent', () => {
     const yearly = { rent: 1.5e6, perYear: 1, upfront: 2, agency: 10, legal: 10, deposit: 2e5, moving: 0, service: 1.5e5, saved: 3e5, months: 8 };
     expect(rent(yearly).total).toBe(3.65e6);
   });
+  it('takes weekly rent', () => expect(rent({ ...base, rent: 300, perYear: 52, upfront: 2 })).toMatchObject({ base: 600, year: 15_600 }));
   it('never asks for less than nothing', () => expect(rent({ ...base, saved: 9e6 }).need).toBe(0));
 });
 
@@ -61,12 +38,6 @@ describe('loan', () => {
   });
 });
 
-it('duty: charges VAT on everything before it', () => {
-  const r = duty({ fob: 2000, freight: 300, insurance: 30, fx: 1500, duty: 20, levy: 0, surcharge: 7, fobLevy: 1, ecowas: 0.5, vat: 7.5 });
-  expect(r.cif).toBe(3_495_000);
-  expect(r.total).toBeCloseTo(699_000 + 48_930 + 30_000 + 17_475 + 0.075 * (3_495_000 + 795_405));
-});
-
 it('rate: taxes profit, not business costs', () => {
   const r = rate({ income: 30_000, costs: 3000, tax: 18, hours: 40, days: 5, billable: 60, off: 5 });
   expect(r.need).toBeCloseTo(39_585.37, 1);
@@ -82,16 +53,22 @@ it('invoice: rounds to whole cents so the lines add up', () => {
 
 describe('cgpa', () => {
   const rows = [[3, 'A'], [3, 'B'], [2, 'A'], [3, 'C'], [3, 'B']].map(([units, grade]) => ({ units: units as number, grade: grade as string }));
-  it('matches the published example', () => expect(cgpa({ scale: '5', previous: 0, previousUnits: 0, rows })).toMatchObject({ points: 58, units: 14, cgpa: 4.14, degree: 'Second class upper' }));
+  it('uses the 5-point scale', () => expect(cgpa({ scale: '5', previous: 0, previousUnits: 0, rows })).toMatchObject({ points: 58, units: 14, cgpa: 4.14 }));
   it('includes earlier semesters', () => expect(cgpa({ scale: '5', previous: 5, previousUnits: 14, rows }).cgpa).toBe(4.57));
   it('uses the 4-point scale', () => expect(cgpa({ scale: '4', previous: 0, previousUnits: 0, rows })).toMatchObject({ points: 44, cgpa: 3.14 }));
   it('does not divide by zero', () => expect(cgpa({ scale: '5', previous: 0, previousUnits: 0, rows: [] }).cgpa).toBe(0));
 });
 
-it('jamb: weighs each score', () => {
-  const r = jamb({ jamb: 260, post: 65, postMax: 100, olevel: 15, olevelMax: 20, jambShare: 50, postShare: 40, olevelShare: 10 });
-  expect(r).toEqual({ jamb: 32.5, post: 26, olevel: 7.5, total: 66 });
+describe('weighted grade', () => {
+  it('turns each score into a share of its own maximum', () => {
+    const r = weightedGrade([{ score: 42, max: 50, weight: 30 }, { score: 68, max: 100, weight: 20 }, { score: 75, max: 100, weight: 50 }]);
+    expect(r.parts.map((x) => +x.toFixed(4))).toEqual([25.2, 13.6, 37.5]);
+    expect(r.average).toBeCloseTo(76.3);
+  });
+  it('averages only what is in so far', () => expect(weightedGrade([{ score: 260, max: 400, weight: 50 }])).toMatchObject({ earned: 32.5, weight: 50, average: 65 }));
+  it('does not divide by zero', () => expect(weightedGrade([]).average).toBe(0));
 });
+
 it('invoice: rounds to the smallest coin of the currency', () => {
   const i = { rows: [{ qty: 1, price: 100.4567 }], discount: 0, tax: 10, paid: 0 };
   expect(invoice({ ...i, cur: 'JPY' })).toMatchObject({ subtotal: 100, tax: 10, due: 110 });
@@ -118,10 +95,6 @@ describe('take-home pay for any country', () => {
   it('finds the salary behind a take-home figure, or says there is none', () => {
     expect(solveGross(36_500, (g) => takeHome(g, rules).net)).toBeCloseTo(50_000, 4);
     expect(solveGross(100, () => 0)).toBeNull();
-  });
-  it('solves PAYE across the minimum wage jump', () => {
-    const net = (gross: number) => paye({ period: 'year', gross, rent: 0, pension: true, nhf: false, bht: 80, basic: 40, insurance: 0, homeLoan: 0 }).net;
-    for (const target of [500_000, 800_000, 5e6]) expect(net(solveGross(target, net)!), String(target)).toBeGreaterThanOrEqual(target - 0.01);
   });
 });
 

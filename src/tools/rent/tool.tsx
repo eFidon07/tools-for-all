@@ -4,16 +4,17 @@ import type { Parsed } from '@/lib/fields';
 import { whole } from '@/lib/format';
 import type { CalculatorDef } from '@/lib/tool';
 
-export const result = ({ n, s }: Parsed) => rent({ rent: n.rent, upfront: n.upfront, perYear: s.period === 'year' ? 1 : 12, agency: n.agency, legal: n.legal, deposit: n.deposit, moving: n.moving, service: n.service, saved: n.saved, months: n.months });
-const unit = (v: Record<string, unknown>) => (v.period === 'year' ? 'year' : 'month');
+const PER_YEAR: Record<string, number> = { week: 52, month: 12, year: 1 };
+export const result = ({ n, s }: Parsed) => rent({ rent: n.rent, upfront: n.upfront, perYear: PER_YEAR[s.period], agency: n.agency, legal: n.legal, deposit: n.deposit, moving: n.moving, service: n.service, saved: n.saved, months: n.months });
+const unit = (v: Record<string, unknown>) => String(v.period);
 
 export const tool: CalculatorDef = {
   id: 'rent',
   kind: 'calculator',
   fields: [
-    { id: 'period', label: 'Rent is quoted per', kind: 'select', initial: 'month', options: { month: 'Month', year: 'Year' } },
+    { id: 'period', label: 'Rent is quoted per', kind: 'select', initial: 'month', options: { week: 'Week', month: 'Month', year: 'Year' } },
     { id: 'rent', label: 'Rent ({cur})', kind: 'money', initial: '1,200', adapt: (v) => ({ label: `Rent per ${unit(v)} ({cur})` }) },
-    { id: 'upfront', label: 'Months paid upfront', kind: 'number', initial: '1', min: 0, max: 120, adapt: (v) => ({ label: `Rent paid upfront (${unit(v)}s)` }) },
+    { id: 'upfront', label: 'Rent paid upfront', kind: 'number', initial: '1', min: 0, max: 120, adapt: (v) => ({ label: `Rent paid upfront (${unit(v)}s)` }) },
     { id: 'deposit', label: 'Deposit ({cur})', kind: 'money', initial: '1,200' },
     { id: 'agency', label: 'Agency fee (% of a year’s rent)', kind: 'percent', initial: '0' },
     { id: 'moving', label: 'Moving and other costs ({cur})', kind: 'money', initial: '400' },

@@ -2,8 +2,8 @@ import type { Content } from '../types';
 
 export const content: Content = {
   id: 'cv', slug: 'cv-builder', group: 'study', document: true, words: 'resume job application ats',
-  name: 'CV builder',
-  short: 'A clean, simple CV that hiring software can read.',
+  name: 'CV and resume builder',
+  short: 'A clean, simple page that hiring software can read.',
   title: 'Free CV and Resume Builder: Simple and ATS-Friendly',
   description: 'Build a clean one-column CV that hiring software can read, then print it or save it as a PDF. Free, with no sign-up.',
   how: [

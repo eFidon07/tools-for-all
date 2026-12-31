@@ -10,7 +10,7 @@ export const content: Content = {
   short: 'Find the grades you need to finish where you want.',
   title: 'GPA Target Calculator: What Grades Do I Need?',
   description: 'See the average you need in your remaining courses to finish with the GPA or CGPA you want, and whether it is still possible.',
-  words: 'cgpa first class raise grade honours university',
+  words: 'cgpa raise grade honours degree university',
   how: [
     'Your final average is every grade point you earn, divided by all your credits. The planner works out how many points you still need, then spreads them over the credits you have left.',
     'The more credits you have done, the harder the average is to move, so it pays to look at this early.',

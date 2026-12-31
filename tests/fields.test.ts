@@ -18,7 +18,7 @@ describe('parseNumber', () => {
 });
 
 describe('numberError', () => {
-  it('asks for a full stop when a comma could mean two things', () => expect(numberError(moneyField, '500,00')).toMatch(/full stop/));
+  it('asks for a dot when a comma could mean two things', () => expect(numberError(moneyField, '500,00')).toMatch(/dot for decimals/));
   it('refuses negatives instead of dropping the sign', () => expect(numberError(moneyField, '-5')).toMatch(/below 0/));
   it('keeps percentages to 100', () => {
     expect(numberError(percentField, '101')).toMatch(/more than 100%/);
