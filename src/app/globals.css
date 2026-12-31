@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* White space, one green, soft corners. */
+:root {
+  --page: #fff;
+  --ink: #17211d;
+  --soft: #56625c;
+  --line: #e1e6e3;
+  --edge: #838e88;
+  --field: #fff;
+  --tint: #f0f6f3;
+  --accent: #0b6b4f;
+  --solid: #0b6b4f;
+  --solid-hover: #08553f;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #111614;
+    --ink: #eaf0ed;
+    --soft: #a5b1ab;
+    --line: #2b3430;
+    --edge: #6d7973;
+    --field: #161c19;
+    --tint: #1a2420;
+    --accent: #72d3ae;
+    --solid: #0f7a5a;
+    --solid-hover: #0c6a4e;
+    --danger: #ffb4ab;
+    color-scheme: dark;
+  }
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-field: var(--field);
+  --color-tint: var(--tint);
+  --color-accent: var(--accent);
+  --color-solid: var(--solid);
+  --color-solid-hover: var(--solid-hover);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body { @apply overflow-x-clip bg-page text-ink antialiased; }
+  h1, h2, h3 { @apply leading-tight text-balance; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+
+/* Full-width band whose content lines up with the page column. */
+@utility band {
+  padding-inline: max(20px, calc(50vw - 540px));
+}
+
+@page { margin: 16mm; }

@@ -1,10 +1,40 @@
 {
   "name": "tools-for-all",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Free calculators and generators for money in Nigeria, freelance work, school and career.",
+  "description": "Free calculators and document makers for money, work and study, in any currency.",
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
-    "build": "node build.js",
-    "test": "node test.js"
+    "dev": "next dev",
+    "prebuild": "node scripts/prebuild.mjs",
+    "build": "next build",
+    "postbuild": "node scripts/postbuild.mjs",
+    "start": "serve out",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "lucide-react": "^1.98.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0",
+    "vitest": "^5.1.2"
   }
 }
