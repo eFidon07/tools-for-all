@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 
 export const Big = ({ label, value, note }: { label: string; value: string; note?: string }) => (
   <p className="mb-5">
@@ -52,3 +53,14 @@ export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) =
 export const Gap = ({ children }: { children: ReactNode }) => <span className="text-[#5f6b65] italic print:hidden">[{children}]</span>;
 
 export const Multiline = ({ text, gap }: { text: string; gap: string }) => (text.trim() ? <span className="whitespace-pre-line">{text.trim()}</span> : <Gap>{gap}</Gap>);
+
+/** A long table, closed until asked for. */
+export const Details = ({ title, head, rows }: { title: string; head: string[]; rows: ReactNode[][] }) => (
+  <details>
+    <summary className="flex min-h-11 cursor-pointer items-center gap-1 text-[15px] font-semibold text-accent">
+      {title}<ChevronDown aria-hidden size={18} className="transition-transform in-open:rotate-180" />
+    </summary>
+    <div className="max-h-95 overflow-auto print:max-h-none"><Table head={head} rows={rows} /></div>
+  </details>
+);
+export const Note = ({ children }: { children: ReactNode }) => <p className="mb-4 text-[15px] text-soft">{children}</p>;

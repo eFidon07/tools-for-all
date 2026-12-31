@@ -1,7 +1,7 @@
 import type { Content } from '../types';
 
 export const content: Content = {
-  id: 'contract', slug: 'freelance-contract-generator', group: 'work',
+  id: 'contract', slug: 'freelance-contract-generator', group: 'work', document: true, words: 'agreement template client terms',
   name: 'Freelance contract generator',
   short: 'Put scope, payment and changes in writing in minutes.',
   title: 'Free Freelance Contract Template and Generator',

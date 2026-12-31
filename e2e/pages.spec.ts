@@ -3,7 +3,7 @@ import { contents } from '../src/tools';
 import cfg from '../site.config.json';
 
 const base = (cfg.domain || 'https://example.com').replace(/\/$/, '');
-const paths = ['/', ...contents.map((c) => `/${c.slug}`), '/about', '/contact', '/privacy', '/terms'];
+const paths = ['/', ...contents.map((c) => `/${c.slug}`), '/about', '/your-data', '/contact', '/privacy', '/terms'];
 
 for (const path of paths) {
   test(`${path} loads cleanly, fits a small phone and describes itself`, async ({ page }) => {

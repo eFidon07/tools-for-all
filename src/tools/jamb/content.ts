@@ -1,12 +1,12 @@
 import { jamb } from '@/lib/calc';
-import { evaluate, sampleState } from '@/lib/tool';
+import { samplePage } from '@/lib/tool';
 import type { Content } from '../types';
 import { jambInput, tool } from './tool';
 
-const j = jamb(jambInput(evaluate(tool, sampleState(tool)).parsed));
+const j = jamb(jambInput(samplePage(tool)));
 
 export const content: Content = {
-  id: 'jamb', slug: 'jamb-aggregate-calculator', group: 'study',
+  id: 'jamb', slug: 'jamb-aggregate-calculator', group: 'nigeria', words: 'utme admission university post-utme cut off',
   name: 'JAMB aggregate calculator',
   short: "Combine UTME, post-UTME and O'level into one score.",
   title: "JAMB Aggregate Calculator: UTME, Post-UTME and O'level",

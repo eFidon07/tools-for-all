@@ -1,29 +1,27 @@
 'use client';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
-import { rowKey, type Errors, type Field, type FormState } from '@/lib/fields';
+import { rowKey, resolve, type Errors, type Field, type FormState } from '@/lib/fields';
+import { symbol } from '@/lib/format';
 import { newRow, type ToolDef } from '@/lib/tool';
 import { FieldInput } from './FieldInput';
 import { button } from './ui';
 
 interface Props {
   tool: ToolDef;
+  cur: string;
   state: FormState;
   errors: Errors;
   onChange: (state: FormState) => void;
   children?: React.ReactNode;
 }
 
-const COLUMNS: Record<string, string> = {
-  invoice: 'grid-cols-2 sm:grid-cols-[minmax(0,3fr)_minmax(0,1fr)_minmax(0,1.4fr)_auto]',
-  cgpa: 'grid-cols-2 sm:grid-cols-[minmax(0,3fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto]',
-  cv: 'grid-cols-2',
-};
-
 /** Boxes, repeating rows and buttons. Holds no data of its own. */
-export function ToolForm({ tool, state, errors, onChange, children }: Props) {
+export function ToolForm({ tool, cur, state, errors, onChange, children }: Props) {
   const rows = tool.rows;
-  const more = tool.fields.filter((f) => f.more);
+  const sign = symbol(cur);
+  const fields = tool.fields.map((f) => resolve(f, state.values, sign)).filter((f) => !f.hidden);
+  const more = fields.filter((f) => f.more);
   // Starts open when something in there was already changed. An error inside also opens it.
   const [open, setOpen] = useState(() => more.some((f) => state.values[f.id] !== (f.initial ?? (f.kind === 'check' ? false : ''))));
   const box = (f: Field) => (
@@ -37,14 +35,15 @@ export function ToolForm({ tool, state, errors, onChange, children }: Props) {
   };
   return (
     <form autoComplete="off" onSubmit={(e) => e.preventDefault()} className="grid grid-cols-1 items-start gap-4 min-[480px]:grid-cols-2 print:hidden">
-      {tool.fields.filter((f) => !f.more).map(box)}
+      {fields.filter((f) => !f.more).map(box)}
       {rows && (
         <fieldset className="col-span-full min-w-0">
           <legend className="mb-2 font-bold">{rows.label}</legend>
+          {rows.hint && <p className="mb-3 text-sm text-soft">{rows.hint}</p>}
           {state.rows.map((row, i) => (
-            <div key={i} data-testid="row" className={`grid items-start gap-3 border-t border-line py-4 ${COLUMNS[tool.id] ?? 'grid-cols-2'}`}>
+            <div key={i} data-testid="row" className={`grid items-start gap-3 border-t border-line py-4 ${rows.columns ?? 'grid-cols-2'}`}>
               {rows.fields.map((f, j) => (
-                <FieldInput key={f.id} id={rowKey(i, f.id)} field={f} value={row[f.id] ?? ''} error={errors[rowKey(i, f.id)]} className={j === 0 ? 'max-sm:col-span-full' : ''} onChange={(v) => setRow(i, f.id, String(v))} />
+                <FieldInput key={f.id} id={rowKey(i, f.id)} field={resolve(f, state.values, sign)} value={row[f.id] ?? ''} error={errors[rowKey(i, f.id)]} className={j === 0 ? 'max-sm:col-span-full' : ''} onChange={(v) => setRow(i, f.id, String(v))} />
               ))}
               <button type="button" className={`${button} justify-self-start sm:mt-6.5 px-2.5 text-sm`} aria-label={`Remove ${rows.noun} ${i + 1}`} onClick={() => onChange({ ...state, rows: state.rows.filter((_, k) => k !== i) })}>
                 Remove

@@ -2,7 +2,7 @@
   "name": "tools-for-all",
   "version": "1.0.0",
   "private": true,
-  "description": "Free calculators and generators for money in Nigeria, freelance work, school and career.",
+  "description": "Free calculators and document makers for money, work and study, in any currency.",
   "engines": {
     "node": ">=20.9"
   },
@@ -10,6 +10,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/prebuild.mjs",
     "build": "next build",
+    "postbuild": "node scripts/postbuild.mjs",
     "start": "serve out",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",

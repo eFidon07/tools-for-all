@@ -12,7 +12,7 @@ export default function Terms() {
       <h2>Estimates, not advice</h2>
       <p>The tools give estimates for planning. They are not tax, legal, financial or admissions advice. Laws, rates and school formulas change, and your own case may differ. Check important figures with the office concerned or a qualified professional before you act on them.</p>
       <h2>Documents you make</h2>
-      <p>Invoices, contracts and CVs you create here are yours. You are responsible for what you put in them and for checking that they suit your purpose. The contract is a general template, so ask a lawyer to review it for large or unusual jobs.</p>
+      <p>Invoices, receipts, payslips, contracts, letters and CVs you create here are yours. You are responsible for what you put in them and for checking that they suit your purpose. Rules for these documents differ by country. The contract is a general template, so ask a lawyer to review it for large or unusual jobs.</p>
       <h2>Fair use</h2>
       <p>The tools are free for personal and business use. Please do not try to disrupt the site, or use it to create false or misleading documents.</p>
       <h2>Our responsibility</h2>

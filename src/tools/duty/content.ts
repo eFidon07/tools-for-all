@@ -1,15 +1,15 @@
 import { duty } from '@/lib/calc';
 import { naira } from '@/lib/format';
 import { CUSTOMS_INFO } from '@/lib/rates';
-import { evaluate, sampleState } from '@/lib/tool';
+import { samplePage } from '@/lib/tool';
 import type { Content } from '../types';
 import { dutyInput, tool } from './tool';
 
-const d = duty(dutyInput(evaluate(tool, sampleState(tool)).parsed));
+const d = duty(dutyInput(samplePage(tool)));
 
 export const content: Content = {
-  id: 'duty', slug: 'import-duty-calculator', group: 'money',
-  name: 'Import duty calculator',
+  id: 'duty', slug: 'import-duty-calculator', group: 'nigeria', words: 'customs import levy clearing',
+  name: 'Nigeria import duty calculator',
   short: 'Estimate the landed cost of goods coming into Nigeria.',
   title: 'Import Duty Calculator Nigeria: Customs Charges and Landed Cost',
   description: 'Estimate Nigeria Customs duty, surcharge, levies and VAT on imported goods, and see the full landed cost in naira.',

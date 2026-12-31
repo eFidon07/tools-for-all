@@ -1,6 +1,6 @@
 # Tools for all
 
-Ten free calculators and generators in three sections, with Nigeria in mind. The site name is a placeholder ("Oya Tools").
+Free calculators and document makers for money, work and study, in any currency. A small section holds tools that follow Nigerian rules. The working name is Paper & Sum, set in `site.config.json`.
 
 Built with Next.js, TypeScript and Tailwind CSS. The build produces plain HTML files, so any static host can serve it and there is no server to run.
 
@@ -47,6 +47,8 @@ GitHub runs all of these on every push.
 | `src/tools/<name>/tool.tsx` | One tool: its boxes, limits and result |
 | `src/tools/<name>/content.ts` | One tool: its page title, explanation and questions |
 | `src/components/` | Shared parts of the pages |
+| `src/lib/currencies.ts` | The list of currencies and how the first one is guessed |
+| `scripts/postbuild.mjs` | Makes the offline copy after each build |
 | `src/app/` | Pages, sitemap, robots.txt and link preview images |
 
-**To add a tool:** copy a folder in `src/tools`, add its sum to `src/lib/calc.ts`, then list it in `src/tools/index.ts` and `src/components/ToolRunner.tsx`.
+**To add a tool:** copy a folder in `src/tools`, add its sum to `src/lib/calc.ts`, then list it in `src/tools/index.ts`, `src/components/ToolRunner.tsx` and the icons in `src/components/ToolLinks.tsx`. Write `{cur}` in a label where the currency sign belongs, or set `currency` on a tool that follows the rules of one country.

@@ -9,7 +9,7 @@ export function pageMetadata(o: { title: string; description: string; path: stri
     title,
     description: o.description,
     alternates: site.url ? { canonical: o.path } : undefined,
-    openGraph: { title: o.title, description: o.description, siteName: site.name, type: 'website', locale: 'en_NG', url: site.url ? o.path : undefined, images: image },
+    openGraph: { title: o.title, description: o.description, siteName: site.name, type: 'website', url: site.url ? o.path : undefined, images: image },
     twitter: { card: 'summary_large_image', title: o.title, description: o.description, images: image },
   };
 }

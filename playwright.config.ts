@@ -5,7 +5,8 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  use: { baseURL: 'http://localhost:4173' },
+  // The offline copy is tested on its own. Elsewhere it would only slow every page down.
+  use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block' },
   webServer: {
     command: 'npm run build && npx serve out -L -l 4173',
     url: 'http://localhost:4173',

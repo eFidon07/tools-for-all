@@ -21,8 +21,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
           {site.name}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 84, lineHeight: 1.08, letterSpacing: -3 }}>{tool?.name ?? 'Free calculators for Nigeria'}</div>
-          <div style={{ display: 'flex', fontSize: 36, marginTop: 26, color: '#56625c' }}>{tool?.short ?? 'Pay, rent, loans, freelance work, school and CVs.'}</div>
+          <div style={{ display: 'flex', fontSize: 84, lineHeight: 1.08, letterSpacing: -3 }}>{tool?.name ?? 'Do the sums. Sort the paperwork.'}</div>
+          <div style={{ display: 'flex', fontSize: 36, marginTop: 26, color: '#56625c' }}>{tool?.short ?? 'Free tools for money, work and study, in your own currency.'}</div>
         </div>
       </div>
     ),

@@ -18,7 +18,7 @@ export const tool: DocumentDef = {
     { id: 'days', label: 'Days to pay each invoice', kind: 'number', initial: '7', min: 1, max: 365, whole: true },
     { id: 'revisions', label: 'Rounds of changes included', kind: 'number', initial: '2', max: 100, whole: true },
     { id: 'notice', label: 'Days of notice to cancel', kind: 'number', initial: '14', min: 1, max: 365, whole: true },
-    { id: 'law', label: 'Governing law', kind: 'text', initial: 'the Federal Republic of Nigeria', required: true },
+    { id: 'law', label: 'Governing law', kind: 'text', example: 'England and Wales', required: true, hint: 'Usually the country or state where you work.' },
   ],
   dates: { date: 0, end: 28 },
   check: (p): Record<string, string> => (p.s.date && p.s.end && p.s.end < p.s.date ? { end: 'This is before the start date.' } : {}),

@@ -1,4 +1,5 @@
 import { isNumeric, tidy, type Field } from '@/lib/fields';
+import { LogoInput } from './LogoInput';
 import { input } from './ui';
 
 interface Props {
@@ -20,6 +21,7 @@ export function FieldInput({ field: f, id, value, error, className = '', onChang
       </label>
     );
   }
+  if (f.kind === 'image') return <LogoInput id={id} label={f.label} hint={f.hint} value={String(value)} onChange={onChange} />;
   const describedBy = [error && `${id}-error`, f.hint && `${id}-hint`].filter(Boolean).join(' ') || undefined;
   const common = {
     id,
@@ -31,7 +33,7 @@ export function FieldInput({ field: f, id, value, error, className = '', onChang
   };
   const box =
     f.kind === 'area' ? <textarea {...common} rows={3} placeholder={f.example} />
-    : f.kind === 'select' ? <select {...common}>{Object.entries(f.options!).map(([v, name]) => <option key={v} value={v}>{name}</option>)}</select>
+    : f.kind === 'select' ? <select {...common}>{!Object.hasOwn(f.options!, String(value)) && <option value={String(value)}>Choose</option>}{Object.entries(f.options!).map(([v, name]) => <option key={v} value={v}>{name}</option>)}</select>
     : f.kind === 'date' ? <input {...common} type="date" />
     : (
       <input

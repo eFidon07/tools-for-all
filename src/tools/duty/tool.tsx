@@ -10,6 +10,7 @@ export const dutyInput = ({ n }: Parsed) => ({ fob: n.fob, freight: n.freight, i
 export const tool: CalculatorDef = {
   id: 'duty',
   kind: 'calculator',
+  currency: 'NGN',
   fields: [
     { id: 'fob', label: 'Price of goods, FOB ($)', kind: 'money', initial: '2,000' },
     { id: 'freight', label: 'Freight ($)', kind: 'money', initial: '300' },

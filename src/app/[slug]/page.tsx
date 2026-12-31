@@ -25,11 +25,11 @@ export default async function ToolPage({ params }: Props) {
   if (!c) notFound();
   const group = groups.find((g) => g.id === c.group)!;
   const more = contents.filter((x) => x.group === c.group && x !== c);
-  const isDocument = ['invoice', 'contract', 'cv'].includes(c.id);
+  const isDocument = !!c.document;
   const ld = {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, description: c.description,
     ...(site.url && { url: `${site.url}/${c.slug}` }),
-    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' },
+    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
   return (
     <>

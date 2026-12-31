@@ -1,18 +1,17 @@
-import { paye } from '@/lib/calc';
 import { naira } from '@/lib/format';
 import { TAX, TAX_INFO } from '@/lib/rates';
-import { evaluate, sampleState } from '@/lib/tool';
+import { samplePage } from '@/lib/tool';
 import type { Content } from '../types';
-import { payeInput, tool } from './tool';
+import { result, tool } from './tool';
 
-const p = paye(payeInput(evaluate(tool, sampleState(tool)).parsed));
+const p = result(samplePage(tool));
 
 export const content: Content = {
-  id: 'paye', slug: 'paye-calculator', group: 'money',
-  name: 'PAYE and net salary calculator',
+  id: 'paye', slug: 'paye-calculator', group: 'nigeria', words: 'salary net gross income tax nigeria',
+  name: 'Nigeria PAYE calculator',
   short: 'See your tax and take-home pay under the new tax law.',
   title: 'PAYE Calculator Nigeria: Take-Home Pay Under the New Tax Law',
-  description: 'Work out PAYE tax, pension and take-home pay in Nigeria under the Nigeria Tax Act 2025, with rent relief and every tax band shown.',
+  description: 'Work out PAYE tax, pension and take-home pay in Nigeria under the Nigeria Tax Act 2025, or find the salary to ask for.',
   how: [
     'Start with your gross salary for the year. Pension, housing fund, health insurance and life assurance come off first, then interest on a loan for your own home, then rent relief. What is left is your taxable income.',
     `Rent relief is ${TAX.rentReliefRate}% of the rent you pay in a year, up to ${naira(TAX.rentReliefCap)}. It replaced the old consolidated relief allowance, so tenants should keep their receipts and tenancy agreement.`,
